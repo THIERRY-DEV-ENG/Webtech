@@ -1,19 +1,13 @@
 import './App.css'
-import Header from './components/Header'
-import HomePage from './components/HomePage'
-import LoginPage from './components/LoginPage'
+import Office from './components/office'
 
 function App() {
-
   return (
     <div>
-      <div>
-        <Header />
-        <HomePage />
-        <LoginPage />
-      </div>
+      <Office />
     </div>
   )
 }
 
 export default App
+
