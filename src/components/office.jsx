@@ -42,6 +42,19 @@ function Office() {
     }
   }
 
+  async function deleteOffice(id) {
+    const response = await axios.delete(
+      'http://localhost:8082/api/office/delete/' + id
+    );
+
+    if (response.status === 200) {
+      alert('the office is deleted successfuly');
+      getOffices();
+    } else {
+      alert('Something happened');
+    }
+  }
+
   return (
     <div style={{ margin: '20px', textAlign: 'center' }}>
       <h1>Offices</h1>
@@ -90,6 +103,7 @@ function Office() {
           <tr>
             <th style={{ padding: '8px' }}>Office Number</th>
             <th style={{ padding: '8px' }}>Office Name</th>
+            <th style={{ padding: '8px' }}>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -97,6 +111,20 @@ function Office() {
             <tr key={office.officeNumber}>
               <td style={{ padding: '8px' }}>{office.officeNumber}</td>
               <td style={{ padding: '8px' }}>{office.name}</td>
+              <td style={{ padding: '8px' }}>
+                <button
+                  onClick={() => deleteOffice(office.officeNumber)}
+                  style={{
+                    backgroundColor: 'red',
+                    border: 'none',
+                    color: 'white',
+                    cursor: 'pointer',
+                    padding: '5px 12px',
+                  }}
+                >
+                  Delete
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
