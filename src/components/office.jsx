@@ -6,6 +6,7 @@ function Office() {
   const [offName, setOffName] = useState('');
   const [offNumber, setOffNumber] = useState(0);
   const [offices, setOffices] = useState([]);
+  const [search, setSearch] = useState('');
 
   async function saveOffice() {
     const response = await axios.post('http://localhost:8082/api/office/save', {
@@ -26,6 +27,18 @@ function Office() {
 
     if (response.status === 200) {
       setOffices(response.data);
+    }
+  }
+
+  async function searchOffices() {
+    const response = await axios.get(
+      `http://localhost:8082/api/office/search/${encodeURIComponent(search)}`
+    );
+
+    if (response.status === 200) {
+      setOffices(response.data);
+    } else {
+      alert('Something happened');
     }
   }
 
@@ -52,6 +65,16 @@ function Office() {
       </div>
 
       <Button buttonlabel="Show All Offices" action={getOffices} />
+
+      <div>
+        <label>Search by office name or number: </label>
+        <input
+          type="text"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <Button buttonlabel="Search" action={searchOffices} />
+      </div>
 
       <h2>Available Offices</h2>
       <table
