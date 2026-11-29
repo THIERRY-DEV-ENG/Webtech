@@ -3,7 +3,23 @@ import axios from 'axios';
 import Button from './Button';
 
 function Office() {
+  const [offName, setOffName] = useState('');
+  const [offNumber, setOffNumber] = useState(0);
   const [offices, setOffices] = useState([]);
+
+  async function saveOffice() {
+    const response = await axios.post('http://localhost:8082/api/office/save', {
+      name: offName,
+      officeNumber: offNumber,
+    });
+
+    if (response.status === 200) {
+      alert('the office is saved successfuly');
+      getOffices();
+    } else {
+      alert('Something happened');
+    }
+  }
 
   async function getOffices() {
     const response = await axios.get('http://localhost:8082/api/office/all');
@@ -16,6 +32,24 @@ function Office() {
   return (
     <div style={{ margin: '20px', textAlign: 'center' }}>
       <h1>Offices</h1>
+
+      <div>
+        <div>
+          <label>Office Number: </label>
+          <input
+            type="number"
+            onChange={(event) => setOffNumber(event.target.value)}
+          />
+        </div>
+        <div>
+          <label>Office Name: </label>
+          <input
+            type="text"
+            onChange={(event) => setOffName(event.target.value)}
+          />
+        </div>
+        <Button buttonlabel="Save" action={saveOffice} />
+      </div>
 
       <Button buttonlabel="Show All Offices" action={getOffices} />
 
